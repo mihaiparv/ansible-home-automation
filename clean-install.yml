@@ -11,7 +11,7 @@
 - hosts: pi0
   roles:
     - role: ansible_docker
-      docker_version: "5:29.7.2-1~debian.13~trixie"
+      docker_version: "5:29.10.1-1~debian.13~trixie"
     - docker_compose
     - system_bluetooth_fix
     - role: system
@@ -25,13 +25,13 @@
 - hosts: hp260g2
   roles:
     - role: ansible_docker
-      docker_version: "5:29.7.2-1~ubuntu.26.04~resolute"
+      docker_version: "5:29.10.1-1~ubuntu.26.04~resolute"
     - role: docker_compose
     - role: homeassistant
-      homeassistant_version: 2026.10.1
+      homeassistant_version: 2026.12.0
       homeassistant_variant: "ap1"
     - role: homeassistant
-      homeassistant_version: 2026.10.1
+      homeassistant_version: 2026.12.0
       homeassistant_variant: "ap2"
     - role: mosquitto
       mosquitto_version: 2.0
@@ -52,18 +52,18 @@
         - name: "{{ zigbee2mqtt_username }}"
           id: "{{ zigbee2mqtt_uid }}"
     - role: smokeping
-      smokeping_version: 2.9.0-r0-ls174
+      smokeping_version: 2.9.0-r0-ls193
     - role: tailscale
     - role: teslamate
       teslamateapi_version: 1.25.0
-      teslamate_version: 4.3.0
+      teslamate_version: 4.5.0
     - role: teslasolarcharger
       teslasolarcharger_version: 2.30.0
     - role: victoriametrics
-      victoria_logs_version: 1.53.0
-      victoria_metrics_version: 1.153.0
+      victoria_logs_version: 1.55.0
+      victoria_metrics_version: 1.157.0
     - role: zigbee2mqtt
-      zigbee2mqtt_version: 2.14.2
+      zigbee2mqtt_version: 2.14.4
 
 - hosts: micro10
   roles:
