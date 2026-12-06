@@ -1,0 +1,7 @@
+[Unit]
+Description=Nightly scheduled reboot
+
+[Service]
+Type=oneshot
+ExecCondition=/bin/sh -c '[ "$(cut -d. -f1 /proc/uptime)" -gt {{ system_nightly_reboot_min_uptime_seconds }} ]'
+ExecStart=/usr/sbin/reboot

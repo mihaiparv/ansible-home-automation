@@ -1,0 +1,36 @@
+---
+- name: Ensure nightly-reboot systemd service is configured
+  ansible.builtin.template:
+    src: nightly-reboot.service.j2
+    dest: /etc/systemd/system/nightly-reboot.service
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  notify:
+    - Reload systemd and restart nightly-reboot timer
+  tags:
+    - system_nightly_reboot
+
+- name: Ensure nightly-reboot systemd timer is configured
+  ansible.builtin.template:
+    src: nightly-reboot.timer.j2
+    dest: /etc/systemd/system/nightly-reboot.timer
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  notify:
+    - Reload systemd and restart nightly-reboot timer
+  tags:
+    - system_nightly_reboot
+
+- name: Ensure nightly-reboot timer is enabled and started
+  ansible.builtin.systemd:
+    name: nightly-reboot.timer
+    enabled: true
+    state: started
+    daemon_reload: true
+  become: true
+  tags:
+    - system_nightly_reboot

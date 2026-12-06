@@ -1,0 +1,9 @@
+[Unit]
+Description=Trigger nightly reboot ({{ system_nightly_reboot_on_calendar }})
+
+[Timer]
+OnCalendar={{ system_nightly_reboot_on_calendar }}
+Persistent=false
+
+[Install]
+WantedBy=timers.target

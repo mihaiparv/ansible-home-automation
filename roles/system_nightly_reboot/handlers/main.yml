@@ -1,0 +1,7 @@
+---
+- name: Reload systemd and restart nightly-reboot timer
+  ansible.builtin.systemd:
+    name: nightly-reboot.timer
+    state: restarted
+    daemon_reload: true
+  become: true

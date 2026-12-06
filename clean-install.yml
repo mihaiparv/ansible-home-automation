@@ -18,6 +18,7 @@
       system_required_users:
         - name: "{{ teslasolarchargerbleapi_username }}"
           id: "{{ teslasolarchargerbleapi_uid }}"
+    - system_nightly_reboot
     - role: teslasolarchargerbleapi
       teslasolarchargerbleapi_version: latest
 
