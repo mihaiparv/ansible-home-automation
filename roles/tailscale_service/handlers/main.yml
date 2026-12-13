@@ -1,0 +1,4 @@
+---
+- name: set {{ tailscale_service_name }} tailscale service config
+  ansible.builtin.command: "tailscale serve set-config --service=\"svc:{{ tailscale_service_name }}\" {{ tailscale_service_config_file }}"
+  become: true

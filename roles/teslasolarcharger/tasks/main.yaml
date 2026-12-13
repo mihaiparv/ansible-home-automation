@@ -33,3 +33,16 @@
   become: true
   tags:
     - teslasolarcharger
+
+- name: ensure tailscale service is configured
+  ansible.builtin.include_role:
+    name: tailscale_service
+  vars:
+    tailscale_service_name: "tsc"
+    tailscale_service_config_home: "{{ teslasolarcharger_home }}"
+    tailscale_service_config_owner: "{{ teslasolarcharger_username }}"
+    tailscale_service_config_group: "{{ teslasolarcharger_username }}"
+    tailscale_service_endpoints:
+      "tcp:80": "http://127.0.0.1:7190"
+  tags:
+    - teslasolarcharger

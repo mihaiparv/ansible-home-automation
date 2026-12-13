@@ -47,3 +47,31 @@
   become: true
   tags:
     - teslamate
+
+- name: ensure tailscale tm service is configured
+  ansible.builtin.include_role:
+    name: tailscale_service
+  vars:
+    tailscale_service_name: "tm"
+    tailscale_service_config_home: "{{ teslamate_home }}"
+    tailscale_service_config_file_name: "tailscale-service-tm-conf.json"
+    tailscale_service_config_owner: "{{ teslamate_username }}"
+    tailscale_service_config_group: "{{ teslamate_username }}"
+    tailscale_service_endpoints:
+      "tcp:80": "http://127.0.0.1:4000"
+  tags:
+    - teslamate
+
+- name: ensure tailscale tm-grafana service is configured
+  ansible.builtin.include_role:
+    name: tailscale_service
+  vars:
+    tailscale_service_name: "tm-grafana"
+    tailscale_service_config_home: "{{ teslamate_home }}"
+    tailscale_service_config_file_name: "tailscale-service-tm-grafana-conf.json"
+    tailscale_service_config_owner: "{{ teslamate_username }}"
+    tailscale_service_config_group: "{{ teslamate_username }}"
+    tailscale_service_endpoints:
+      "tcp:80": "http://127.0.0.1:3000"
+  tags:
+    - teslamate

@@ -46,3 +46,16 @@
   become: true
   tags:
     - zigbee2mqtt
+
+- name: ensure tailscale service is configured
+  ansible.builtin.include_role:
+    name: tailscale_service
+  vars:
+    tailscale_service_name: "z2m"
+    tailscale_service_config_home: "{{ zigbee2mqtt_home }}"
+    tailscale_service_config_owner: "{{ zigbee2mqtt_username }}"
+    tailscale_service_config_group: "{{ zigbee2mqtt_username }}"
+    tailscale_service_endpoints:
+      "tcp:80": "http://127.0.0.1:9080"
+  tags:
+    - zigbee2mqtt

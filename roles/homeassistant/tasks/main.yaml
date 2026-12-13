@@ -48,3 +48,16 @@
   become: true
   tags:
     - homeassistant
+
+- name: ensure tailscale service is configured
+  ansible.builtin.include_role:
+    name: tailscale_service
+  vars:
+    tailscale_service_name: "ha{{ (homeassistant_variant != '') | ternary('-' + homeassistant_variant, '' )}}"
+    tailscale_service_config_home: "{{ homeassistant_home }}"
+    tailscale_service_config_owner: "{{ homeassistant_username }}"
+    tailscale_service_config_group: "{{ homeassistant_username }}"
+    tailscale_service_endpoints:
+      "tcp:80": "http://127.0.0.1:{{ homeassistant_port }}"
+  tags:
+    - homeassistant

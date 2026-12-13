@@ -73,3 +73,31 @@
   become: true
   tags:
     - victoriametrics
+
+- name: ensure tailscale vm-logsui service is configured
+  ansible.builtin.include_role:
+    name: tailscale_service
+  vars:
+    tailscale_service_name: "vm-logsui"
+    tailscale_service_config_home: "{{ victoriametrics_home }}"
+    tailscale_service_config_file_name: "tailscale-service-vm-logsui-conf.json"
+    tailscale_service_config_owner: "{{ victoriametrics_username }}"
+    tailscale_service_config_group: "{{ victoriametrics_username }}"
+    tailscale_service_endpoints:
+      "tcp:80": "http://127.0.0.1:9428"
+  tags:
+    - victoriametrics
+
+- name: ensure tailscale vm-grafana service is configured
+  ansible.builtin.include_role:
+    name: tailscale_service
+  vars:
+    tailscale_service_name: "vm-grafana"
+    tailscale_service_config_home: "{{ victoriametrics_home }}"
+    tailscale_service_config_file_name: "tailscale-service-vm-grafana-conf.json"
+    tailscale_service_config_owner: "{{ victoriametrics_username }}"
+    tailscale_service_config_group: "{{ victoriametrics_username }}"
+    tailscale_service_endpoints:
+      "tcp:80": "http://127.0.0.1:3010"
+  tags:
+    - victoriametrics

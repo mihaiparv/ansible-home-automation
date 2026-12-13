@@ -1,0 +1,13 @@
+---
+- name: ensure the tailscale service config is up to date
+  ansible.builtin.copy:
+    dest: "{{ tailscale_service_config_file }}"
+    content: "{{ tailscale_service_config_json | to_nice_json }}"
+    owner: "{{ tailscale_service_config_owner }}"
+    group: "{{ tailscale_service_config_group }}"
+    mode: "{{ tailscale_service_config_mode }}"
+  become: yes
+  notify:
+    - set {{ tailscale_service_name }} tailscale service config
+  tags:
+    - always

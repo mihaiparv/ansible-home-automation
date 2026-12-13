@@ -1,0 +1,6 @@
+---
+tailscale_service_config_file: "{{ tailscale_service_config_home}}/{{ tailscale_service_config_file_name }}"
+tailscale_service_config_json:
+  version: "0.0.1"
+  endpoints:
+    "{{ tailscale_service_endpoints }}"
